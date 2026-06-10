@@ -647,6 +647,14 @@
             "description": "Override the namespace to install the chart into. By default, the namespace is determined by Helm.",
             "type": "string"
         },
+        "nodeFeatureRule": {
+            "type": "object",
+            "properties": {
+                "create": {
+                    "type": "boolean"
+                }
+            }
+        },
         "postDeleteCleanup": {
             "description": "Enable/disable the Helm post-delete hook.",
             "type": "boolean"

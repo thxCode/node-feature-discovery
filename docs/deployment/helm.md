@@ -184,7 +184,7 @@ NFD.
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| image.repository | string | `"registry.k8s.io/nfd/node-feature-discovery"` | NFD image repository |
+| image.repository | string | `"docker.io/thxcode/node-feature-discovery"` | NFD image repository |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy |
 | image.tag | string | `nil` | NFD image tag. If not specified Chart.AppVersion will be used. |
 | imagePullSecrets | list | `[]` | Image pull secrets. [More info](https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod). |
@@ -410,3 +410,9 @@ NFD.
 | prometheus.enable | bool | `false` | Create PodMonitor object for enabling metrics collection by Prometheus Operator. |
 | prometheus.scrapeInterval | string | `"10s"` | Interval at which metrics are scraped. |
 | prometheus.labels | object | `{}` | Labels to add to the PodMonitor object. |
+
+### Other Values
+
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+| nodeFeatureRule.create | bool | `false` |  |

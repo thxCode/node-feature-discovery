@@ -8,11 +8,11 @@ description: |
   range of vendor and application specific node labeling needs.
 name: node-feature-discovery
 sources:
- - https://github.com/kubernetes-sigs/node-feature-discovery
-home: https://github.com/kubernetes-sigs/node-feature-discovery
+ - https://github.com/thxcode/node-feature-discovery
+home: https://github.com/thxcode/node-feature-discovery
 keywords:
   - feature-discovery
   - feature-detection
   - node-labels
 type: application
-version: 0.2.1
+version: 0.19.0

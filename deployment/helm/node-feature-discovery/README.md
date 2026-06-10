@@ -1,16 +1,16 @@
 # node-feature-discovery
 
-![Version: 0.2.1](https://img.shields.io/badge/Version-0.2.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.19.0](https://img.shields.io/badge/AppVersion-v0.19.0-informational?style=flat-square)
+![Version: 0.19.0](https://img.shields.io/badge/Version-0.19.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.19.0](https://img.shields.io/badge/AppVersion-v0.19.0-informational?style=flat-square)
 Node Feature Discovery (NFD) is a Kubernetes add-on for detecting hardware
 features and system configuration. Detected features are advertised as node
 labels. NFD provides flexible configuration and extension points for a wide
 range of vendor and application specific node labeling needs.
 
-**Homepage:** <https://github.com/kubernetes-sigs/node-feature-discovery>
+**Homepage:** <https://github.com/thxcode/node-feature-discovery>
 
 ## Source Code
 
-* <https://github.com/kubernetes-sigs/node-feature-discovery>
+* <https://github.com/thxcode/node-feature-discovery>
 
 ## Installing the chart
 
@@ -166,7 +166,7 @@ NFD.
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| image.repository | string | `"registry.k8s.io/nfd/node-feature-discovery"` | NFD image repository |
+| image.repository | string | `"docker.io/thxcode/node-feature-discovery"` | NFD image repository |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy |
 | image.tag | string | `nil` | NFD image tag. If not specified Chart.AppVersion will be used. |
 | imagePullSecrets | list | `[]` | Image pull secrets. [More info](https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod). |
@@ -392,3 +392,9 @@ NFD.
 | prometheus.enable | bool | `false` | Create PodMonitor object for enabling metrics collection by Prometheus Operator. |
 | prometheus.scrapeInterval | string | `"10s"` | Interval at which metrics are scraped. |
 | prometheus.labels | object | `{}` | Labels to add to the PodMonitor object. |
+
+### Other Values
+
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+| nodeFeatureRule.create | bool | `false` |  |
