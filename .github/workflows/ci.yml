@@ -107,6 +107,16 @@ jobs:
             type=pep440,pattern=v{{major}}.{{minor}},enable=${{ startsWith(github.ref, 'refs/tags/') }}
           flavor: |
             latest=false
+      - name: Get Version
+        run: |
+          #
+          # Mirrors the Makefile's VERSION derivation (Makefile:35). This feeds
+          # the -X pkg/version.version link flag; without it the shipped
+          # binaries report an empty version.
+          #
+          VERSION="$(git describe --tags --dirty --always --match "v*")"
+          echo "VERSION=${VERSION}" >> $GITHUB_ENV
+          echo "DEBUG: VERSION=${VERSION}"
       - name: Get Build Cache Ref
         run: |
           #
@@ -174,8 +184,10 @@ jobs:
           file: ${{ github.workspace }}/Dockerfile
           context: ${{ github.workspace }}
           platforms: ${{ env.INPUT_PLATFORM }}
-          build-args:
+          build-args: |
             BUILDER_IMAGE=golang:1.26.3-trixie
+            HOSTMOUNT_PREFIX=/host-
+            VERSION=${{ env.VERSION }}
           target: minimal
           tags: |
             ${{ steps.metadata.outputs.tags }}
