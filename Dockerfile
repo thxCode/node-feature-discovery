@@ -54,10 +54,22 @@ ENV CGO_ENABLED=1
 # -o to bypass go install's $GOPATH/bin/$GOOS_$GOARCH/<name> redirect for
 # cross-targets (Go refuses GOBIN override on cross-compile).
 ARG VERSION
-ARG HOSTMOUNT_PREFIX
+# HOSTMOUNT_PREFIX is a link-time constant (pkg/utils/hostpath.pathPrefix),
+# not a flag or config key — it cannot be corrected at runtime. Every stage
+# built from this Dockerfile is a container image that reads the host through
+# bind mounts, so /host- is the only sensible default. Makefile passes the
+# same value explicitly via CONTAINER_HOSTMOUNT_PREFIX.
+ARG HOSTMOUNT_PREFIX=/host-
 
 RUN --mount=type=cache,target=/go/pkg/mod/ \
     --mount=src=.,target=. \
+    # Empty-prefix guard: an empty HOSTMOUNT_PREFIX links pathPrefix="" and
+    # turns every host path relative ("etc/os-release"), which resolves inside
+    # the container instead of the host and silently kills the system/kernel
+    # sources at runtime with no build error. Reject it here.
+    # "/" is NOT rejected — it is the legitimate value for a host-view build.
+    [ -n "${HOSTMOUNT_PREFIX}" ] \
+      || { echo "FAIL: HOSTMOUNT_PREFIX is empty — host paths would be relative to the container root; pass --build-arg HOSTMOUNT_PREFIX=/host- (or / for a host view)"; exit 1; } && \
     xx-go --wrap && \
     # Silent-CGO-disable guard: source/cpu/cpuid_linux_{arm,arm64,ppc64le,s390x}.go
     # each `import "C"` and wrap glibc's getauxval() via a small inline C
