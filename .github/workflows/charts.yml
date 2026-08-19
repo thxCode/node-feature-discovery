@@ -26,6 +26,30 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
           persist-credentials: false
+      - name: Check AppVersion
+        run: |
+          #
+          # The chart resolves the image tag through .Chart.AppVersion, so a
+          # stale appVersion publishes a chart pointing at an image tag that
+          # does not exist. metadata-action derives the image tag from the git
+          # tag by replacing every character illegal in an OCI tag with "-";
+          # appVersion has to be written in that already-sanitized form,
+          # because "+" is also an illegal Kubernetes label value and
+          # _helpers.tpl emits appVersion as app.kubernetes.io/version.
+          #
+          # Examples:
+          #   git tag v0.19.0+gpustack1 -> appVersion v0.19.0-gpustack1
+          #   git tag v0.19.0           -> appVersion v0.19.0
+          #
+          GIT_TAG="$(git describe --tags --exact-match 2>/dev/null)" || exit 0
+          WANT="$(printf '%s' "${GIT_TAG}" | sed 's/[^a-zA-Z0-9._-][^a-zA-Z0-9._-]*/-/g')"
+          HAVE="$(grep '^appVersion:' deployment/helm/node-feature-discovery/Chart.yaml | awk '{print $2}' | tr -d '"')"
+          if [[ "${WANT}" != "${HAVE}" ]]; then
+            echo "FAIL: Chart.yaml appVersion=${HAVE}, expected ${WANT} (sanitized from git tag ${GIT_TAG})"
+            exit 1
+          fi
+          echo "DEBUG: GIT_TAG=${GIT_TAG}"
+          echo "DEBUG: appVersion=${HAVE}"
       - name: Publish
         uses: stefanprodan/helm-gh-pages@master
         with:
